@@ -1,501 +1,219 @@
-
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="CS 499 Computer Science capstone ePortfolio showcasing C++ game development, OpenGL rendering, procedural generation, and SQLite persistence.">
-
-  <title>CS 499 ePortfolio | Travis Carmer</title>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Travis Carmer's Southern New Hampshire University CS 499 capstone ePortfolio, featuring Dungeon Adventures v1.0 Release, a C++ and OpenGL game with procedural generation and SQLite save/load.">
+  <meta name="theme-color" content="#111827">
+  <title>Travis Carmer | CS 499 ePortfolio | Dungeon Adventures v1.0</title>
   <style>
     :root {
       color-scheme: dark;
-      --bg: #0d1420;
-      --panel: #172336;
-      --ink: #eef3fa;
-      --muted: #b8c7d8;
-      --line: #34445a;
-      --accent: #82c9e8;
+      --bg: #0b1020;
+      --surface: #151d30;
+      --surface2: #1b2640;
+      --ink: #f3f4fb;
+      --muted: #c5c9dc;
+      --quiet: #9eaac4;
+      --purple: #c7a7ff;
+      --gold: #f0c783;
+      --border: #34425d;
     }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font: 16px/1.65 system-ui, -apple-system, Segoe UI, sans-serif;
-    }
-
-    .wrap {
-      max-width: 980px;
-      margin: auto;
-      padding: 0 22px;
-    }
-
-    header {
-      border-bottom: 1px solid var(--line);
-      background: #101b2b;
-    }
-
-    nav {
-      display: flex;
-      gap: 20px;
-      flex-wrap: wrap;
-      padding: 16px 0;
-    }
-
-    nav a {
-      color: var(--muted);
-      font-size: 14px;
-      text-decoration: none;
-    }
-
-    nav a:hover,
-    a:hover {
-      color: white;
-    }
-
-    .hero {
-      padding: 72px 0 56px;
-    }
-
-    h1 {
-      font-size: clamp(2rem, 5vw, 3.6rem);
-      line-height: 1.12;
-      margin: 8px 0 16px;
-    }
-
-    h2 {
-      font-size: 1.65rem;
-      margin: 0 0 12px;
-    }
-
-    h3 {
-      margin: 0 0 8px;
-    }
-
-    p {
-      margin: 0 0 18px;
-      color: var(--muted);
-    }
-
-    .eyebrow {
-      color: var(--accent);
-      font-size: .8rem;
-      font-weight: 700;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-    }
-
-    section {
-      padding: 42px 0;
-      border-top: 1px solid var(--line);
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
-    }
-
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 22px;
-    }
-
-    .tag {
-      display: inline-block;
-      font-size: 12px;
-      color: var(--accent);
-      margin: 0 0 12px;
-    }
-
-    .callout {
-      border-left: 3px solid var(--accent);
-      padding: 12px 18px;
-      background: var(--panel);
-      color: var(--muted);
-    }
-
-    .button {
-      display: inline-block;
-      padding: 12px 22px;
-      margin: 6px 0 16px;
-      background: var(--accent);
-      color: var(--bg);
-      font-weight: 700;
-      text-decoration: none;
-      border-radius: 8px;
-    }
-
-    .button:hover {
-      background: #a7dff5;
-      color: var(--bg);
-    }
-
-    a {
-      color: var(--accent);
-    }
-
-    ul {
-      color: var(--muted);
-      padding-left: 24px;
-    }
-
-    li {
-      margin-bottom: 8px;
-    }
-
-    footer {
-      padding: 32px 0;
-      color: var(--muted);
-      font-size: 14px;
-    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font: 16px/1.75 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); }
+    a { color: var(--purple); text-underline-offset: 3px; }
+    a:hover, a:focus { color: #f4ddff; }
+    a:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+    .wrap { width: min(1080px, calc(100% - 38px)); margin: 0 auto; }
+    .site-header { background: #11182a; border-bottom: 1px solid var(--border); }
+    .topnav { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding: 17px 0; }
+    .identity { color: var(--ink); text-decoration: none; font-weight: 760; letter-spacing: .02em; }
+    .links { display: flex; flex-wrap: wrap; gap: 8px 17px; }
+    .links a { color: var(--muted); font-size: .88rem; text-decoration: none; }
+    .links a:hover { color: var(--purple); }
+    .hero { background: radial-gradient(ellipse at 75% 15%, #2c2251 0%, #13192d 48%, #0b1020 100%); padding: 76px 0 61px; }
+    .eyebrow { color: var(--gold); font-size: .78rem; font-weight: 760; text-transform: uppercase; letter-spacing: .15em; }
+    h1 { font-size: clamp(2.2rem, 5.7vw, 4rem); letter-spacing: -.04em; line-height: 1.12; margin: 13px 0 18px; }
+    h2 { font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -.025em; line-height: 1.3; margin: 0 0 15px; }
+    h3 { font-size: 1.16rem; line-height: 1.35; margin: 0 0 10px; }
+    p { margin: 0 0 17px; color: var(--muted); }
+    .lead { max-width: 780px; font-size: 1.11rem; color: #e0dff1; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .action { display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--purple); border-radius: 9px; padding: 12px 20px; color: #161024; background: var(--purple); font-weight: 750; text-decoration: none; }
+    .action:hover { color: #161024; background: #e2d0ff; }
+    .action.secondary { background: transparent; color: var(--ink); border-color: #7783a3; }
+    .action.secondary:hover { background: var(--surface2); color: white; }
+    .version { margin-top: 21px; color: var(--quiet); font-size: .91rem; }
+    section { padding: 53px 0; border-top: 1px solid var(--border); scroll-margin-top: 20px; }
+    .section-intro { max-width: 820px; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 17px; }
+    .grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .card { border: 1px solid var(--border); background: var(--surface); border-radius: 14px; padding: 25px; min-width: 0; }
+    .card p:last-child, .card ul:last-child { margin-bottom: 0; }
+    .kicker { color: var(--gold); font-size: .81rem; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; margin-bottom: 9px; display: block; }
+    .notebox { background: var(--surface2); border-left: 3px solid var(--gold); padding: 17px 22px; border-radius: 0 11px 11px 0; color: var(--muted); }
+    .notebox p:last-child { margin-bottom: 0; }
+    ul { margin: 12px 0 20px; padding-left: 24px; color: var(--muted); }
+    li { margin-bottom: 7px; }
+    .timeline { border-left: 2px solid #72559e; margin: 24px 0 0 7px; padding-left: 22px; }
+    .milestone { margin-bottom: 26px; position: relative; }
+    .milestone::before { content: ""; width: 11px; height: 11px; background: var(--gold); border-radius: 50%; position: absolute; left: -29px; top: 8px; }
+    .milestone:last-child { margin-bottom: 0; }
+    .milestone strong { color: var(--ink); }
+    .small { color: var(--quiet); font-size: .91rem; }
+    .source-links { margin-top: 17px; }
+    .source-links a { display: inline-block; margin: 0 16px 9px 0; }
+    .assessment p { margin-bottom: 19px; }
+    footer { border-top: 1px solid var(--border); padding: 30px 0 45px; color: var(--quiet); font-size: .88rem; }
+    @media (max-width: 790px) { .grid, .grid.two { grid-template-columns: 1fr; } .hero { padding: 54px 0; } .card { padding: 20px; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
 </head>
-
 <body>
-  <header>
-    <div class="wrap">
-      <nav aria-label="Main navigation">
-        <a href="#about">About</a>
-        <a href="#artifact">Original Artifact</a>
-        <a href="#enhancements">Enhancements</a>
-        <a href="#playtesting">Playtesting</a>
-        <a href="#review">Code Review</a>
+  <header class="site-header">
+    <nav class="wrap topnav" aria-label="Main navigation">
+      <a class="identity" href="#top">Travis Carmer · CS 499</a>
+      <div class="links">
         <a href="#assessment">Self-Assessment</a>
-      </nav>
-    </div>
+        <a href="#project">Final Release</a>
+        <a href="#original">Original Artifact</a>
+        <a href="#enhancements">Three Enhancements</a>
+        <a href="#development">Development</a>
+        <a href="#review">Code Review</a>
+      </div>
+    </nav>
   </header>
 
-  <main>
-    <div class="wrap hero">
-      <div class="eyebrow">
-        SNHU · CS 499 Computer Science Capstone
-      </div>
-
-      <h1>Computer Science ePortfolio</h1>
-
-      <p>
-        My name is Travis Carmer, and this portfolio
-        showcases my work in software engineering,
-        algorithms and data structures, and databases.
-        My capstone project, Dungeon Adventures, is a
-        first-person 3D exploration game developed
-        using C++ and OpenGL.
-      </p>
-
-      <p>
-        Originally created as a static 3D scene in
-        CS 330, the application has evolved into a
-        playable dungeon adventure featuring procedural
-        generation, collectible items, player
-        interactions, and SQLite save functionality.
-      </p>
-
-      <div class="callout">
-        <strong>Current Version: Alpha 0.2</strong>
-        <p>
-          The three planned enhancement categories have
-          been implemented. A standalone Windows Release
-          build is available for external playtesting.
-          Development and refinement are ongoing.
-        </p>
+  <main id="top">
+    <div class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Southern New Hampshire University · CS 499 Capstone</div>
+        <h1>Computer Science ePortfolio</h1>
+        <p class="lead">From a single 3D OpenGL scene to a playable C++ dungeon adventure. This portfolio documents the design decisions, iterative improvements, algorithms, database integration, and testing that led to <strong>Dungeon Adventures v1.0 Release</strong>.</p>
+        <div class="actions">
+          <a class="action" href="https://drive.google.com/file/d/1RsHnDs0yWMcs5dVGjxtnh3IzCfCMrz7n/view?usp=sharing" target="_blank" rel="noopener noreferrer">Download v1.0 Release</a>
+          <a class="action secondary" href="https://github.com/Kibbler85/c499_Eportfolio" target="_blank" rel="noopener noreferrer">View GitHub ePortfolio</a>
+        </div>
+        <p class="version">Final release: December 13, 2026 · C++ · OpenGL · GLFW · GLEW · GLM · SQLite · Windows x86</p>
       </div>
     </div>
 
     <div class="wrap">
-
-      <section id="about">
-        <h2>About This Portfolio</h2>
-
-        <p>
-          I began Southern New Hampshire University's
-          Computer Science program in August 2024.
-          My professional interests include C++
-          software development, game development,
-          and backend engineering.
-        </p>
-
-        <p>
-          This portfolio demonstrates my ability to
-          improve an existing software application
-          through structured development, problem-solving,
-          testing, and the integration of multiple
-          computer science disciplines.
-        </p>
+      <section id="assessment" class="assessment">
+        <span class="kicker">Professional Self-Assessment</span>
+        <h2>Growth as a Software Developer</h2>
+        <p>My computer science studies at Southern New Hampshire University have helped me move from learning programming concepts individually to applying them together in a working application. I began with an interest in understanding how software works and developed greater confidence in C++, debugging, system design, and the process of turning requirements into testable features. My background in military service and transportation logistics also influenced how I approached this work. Reliability, accountability, communication, and thoughtful troubleshooting matter when an application must do more than demonstrate a concept.</p>
+        <p>For my CS 499 capstone, I selected a scene I had created in CS 330: Computational Graphics and Visualization. The original project displayed my dog, Luna, in a 3D environment. Rather than starting over with unrelated work, I expanded the existing graphics foundation into <em>Dungeon Adventures</em>, a first-person exploration game. This decision challenged me to reuse existing code while adding features the original project was not designed to support. I had to think more carefully about separation of responsibilities, interactions among components, and preserving features that were already functioning.</p>
+        <p>The software engineering enhancement introduced player movement, collision, collectible items, inventory tracking, and gameplay outcomes. The algorithms and data structures enhancement added procedural room placement, connected hallways, randomized item locations, and checks intended to produce navigable layouts. The database enhancement integrated SQLite so the game could restore a dungeon from its seed alongside player position, inventory, and progression. Combined, these features demonstrate how graphics, application logic, algorithms, and persistent data can form a cohesive system.</p>
+        <p>One of my most valuable lessons came from iterative testing. Improvements to hallway geometry could affect doors and room connections, while changing treasure chest positions could produce unexpected clipping. I learned to test with multiple dungeon seeds, verify behavior after each substantial change, and avoid modifying stable systems simply because another feature needed refinement. Later work on room furnishings reinforced the importance of sharing data between rendering and collision, ensuring that players encounter the objects they actually see. These experiences strengthened my ability to investigate problems, evaluate tradeoffs, and prioritize stable functionality.</p>
+        <p>The capstone also strengthened my professional communication. I documented each enhancement through its narrative and explained how the original artifact evolved across development stages. I recognize that readable code, meaningful comments, and clear descriptions of design decisions are essential when other developers, reviewers, or employers need to understand my work. I also became more aware of defensive programming considerations, such as validating restored game data and checking that a save belongs to the correct generated dungeon. These practices are part of developing software that users can trust.</p>
+        <p>As I move toward a software development career, I want to continue developing my skills in C++, backend development, secure coding, and systems integration. Dungeon Adventures v1.0 is not intended to be a large commercial game. It is evidence that I can extend an existing application, resolve technical problems, integrate new technologies, and complete a functioning release. More importantly, it represents a shift in how I approach software: I now focus not only on whether code works in one test, but also on how its components interact, how it can be maintained, and how to verify that a change genuinely improves the application.</p>
       </section>
 
-      <section id="artifact">
-        <h2>Original Artifact</h2>
-
-        <div class="card">
-          <span class="tag">
-            CS 330 · Computational Graphics and Visualization
-          </span>
-
-          <h3>3D OpenGL Scene of Luna</h3>
-
-          <p>
-            The original artifact was a C++ OpenGL
-            application depicting my dog, Luna, in
-            front of a china cabinet. The scene
-            included geometric objects, rendering,
-            camera navigation, and lighting.
-          </p>
-
-          <p>
-            I selected this artifact because it provided
-            an existing graphics foundation that could
-            be enhanced into a more interactive and
-            complex software application.
-          </p>
-
-          <p>
-            The original scene was retained as the
-            starting point for the CS 499 enhancement
-            process.
-          </p>
+      <section id="project">
+        <span class="kicker">Featured Final Artifact</span>
+        <h2>Dungeon Adventures · v1.0 Release</h2>
+        <p class="section-intro">Explore the abandoned Dwarven fortress beneath Cloud Peak Mountain, discover six magical items, and confront a mysterious Mimic. Each newly generated adventure features different room layouts and collectible positions.</p>
+        <div class="grid two">
+          <div class="card">
+            <h3>Gameplay and Environment</h3>
+            <ul>
+              <li>First-person camera controls and room/hallway collision</li>
+              <li>Twelve procedurally generated rooms with varied shapes and connections</li>
+              <li>Six collectible magical items and inventory progression</li>
+              <li>Detailed chests, Dwarven doors, textured stonework, and torch lighting</li>
+              <li>Room-specific furnishings, a kitchen hearth, and scattered rubble</li>
+              <li>Solid furniture that requires the player to navigate around it; decorative rubble does not block movement</li>
+              <li>A monster-form Mimic encounter with victory and defeat outcomes</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Engineering and Release</h3>
+            <ul>
+              <li>C++ application using OpenGL and supporting graphics libraries</li>
+              <li>Seeded dungeon generation for repeatable layouts</li>
+              <li>Shared furniture placement data for visual and collision consistency</li>
+              <li>SQLite-backed game state persistence and restoration</li>
+              <li>Standalone Windows Release executable without an accompanying console window</li>
+              <li>Multiple rounds of seed-based playtesting, visual correction, and collision refinement</li>
+            </ul>
+          </div>
         </div>
+        <div class="actions">
+          <a class="action" href="https://drive.google.com/file/d/1RsHnDs0yWMcs5dVGjxtnh3IzCfCMrz7n/view?usp=sharing" target="_blank" rel="noopener noreferrer">Get the Final Windows Build</a>
+          <a class="action secondary" href="https://github.com/Kibbler85/c499_Eportfolio" target="_blank" rel="noopener noreferrer">Browse Portfolio Repository</a>
+        </div>
+        <p class="small">Download the ZIP, extract all files into one folder, and launch the executable from the extracted folder. The game requires its accompanying textures, shaders, and runtime files.</p>
+      </section>
+
+      <section id="original">
+        <span class="kicker">Original Artifact · CS 330</span>
+        <h2>The 3D Scene That Started It</h2>
+        <p>My original artifact was a graphics project developed in CS 330. It depicted Luna, my dog, in a rendered environment with a china cabinet. The project demonstrated object construction, geometric transformations, texture and material work, lighting, and camera control with C++ and OpenGL.</p>
+        <p>For CS 499, I reused this existing work as the foundation for a game rather than submitting an unrelated project. Its graphics infrastructure became the starting point for the dungeon renderer, while its limited interactivity provided an opportunity to develop more complete game and application systems.</p>
+        <p class="source-links"><a href="https://github.com/Kibbler85/c499_Eportfolio" target="_blank" rel="noopener noreferrer">Original and enhanced artifact repository</a></p>
       </section>
 
       <section id="enhancements">
+        <span class="kicker">CS 499 Portfolio Requirements</span>
         <h2>Three Areas of Enhancement</h2>
-
+        <p class="section-intro">All three enhancements build on the same existing CS 330 artifact. Each demonstrates a distinct computer science competency while contributing to one final working application.</p>
         <div class="grid">
-
           <article class="card">
-            <span class="tag">
-              Enhancement One · Software Engineering
-            </span>
-
-            <h3>Interactive Game Development</h3>
-
-            <p>
-              The first enhancement transformed the
-              original OpenGL scene into a playable
-              first-person dungeon adventure.
-            </p>
-
-            <p>
-              Features include player movement,
-              camera navigation, collision detection,
-              collectible items, inventory management,
-              game objectives, and graphical menus
-              developed with Dear ImGui.
-            </p>
-
-            <p>
-              This enhancement demonstrates software
-              design, integration of new functionality,
-              debugging, and maintaining existing C++
-              source code.
-            </p>
+            <span class="kicker">Enhancement One</span>
+            <h3>Software Engineering and Design</h3>
+            <p>Developed a playable first-person experience with player movement, interaction, inventory, collectible objects, collision handling, and win/loss conditions. The final release adds themed room furnishings and a detailed Mimic encounter.</p>
+            <p><strong>Outcome:</strong> Expanded and organized an existing application to support new gameplay features while maintaining graphics and interaction consistency.</p>
           </article>
-
           <article class="card">
-            <span class="tag">
-              Enhancement Two · Algorithms and Data Structures
-            </span>
-
-            <h3>Procedural Dungeon Generation</h3>
-
-            <p>
-              The second enhancement introduced
-              procedural dungeon generation using
-              randomized room layouts and connections.
-            </p>
-
-            <p>
-              The game generates 12 rooms with varying
-              shapes and orientations. Graph-based
-              connections, depth-first search, and
-              breadth-first search support dungeon
-              construction and connectivity validation.
-            </p>
-
-            <p>
-              This enhancement demonstrates algorithmic
-              problem-solving, graph traversal, data
-              structures, and testing randomized
-              program behavior.
-            </p>
+            <span class="kicker">Enhancement Two</span>
+            <h3>Algorithms and Data Structures</h3>
+            <p>Implemented procedural dungeon generation with differently shaped rooms, connected hallways, seeded randomness, and connectivity verification. Tested multiple generated layouts and refined placement behavior to keep gameplay navigable.</p>
+            <p><strong>Outcome:</strong> Applied algorithmic reasoning, graph relationships, and repeatable testing to create variable but playable environments.</p>
           </article>
-
           <article class="card">
-            <span class="tag">
-              Enhancement Three · Databases
-            </span>
-
-            <h3>SQLite Game Persistence</h3>
-
-            <p>
-              The third enhancement integrated SQLite
-              into the existing C++ application to
-              provide persistent game progress.
-            </p>
-
-            <p>
-              The game saves and restores information
-              including the dungeon generation seed,
-              player position, inventory, collected
-              items, and gameplay state.
-            </p>
-
-            <p>
-              Save and load functionality has been
-              tested successfully. This enhancement
-              demonstrates database integration,
-              persistent storage, and application
-              state management.
-            </p>
+            <span class="kicker">Enhancement Three</span>
+            <h3>Databases</h3>
+            <p>Integrated SQLite to save and restore the current dungeon seed, player location, camera orientation, inventory, and adventure state. Validated restored information so progression remains consistent across game sessions.</p>
+            <p><strong>Outcome:</strong> Connected application state to a persistent database and verified that saved adventures could be resumed.</p>
           </article>
-
         </div>
+        <p class="source-links"><a href="https://github.com/Kibbler85/c499_Eportfolio" target="_blank" rel="noopener noreferrer">View source artifacts and enhancement documentation in GitHub</a></p>
       </section>
 
-      <section id="playtesting">
-        <h2>Dungeon Adventures Alpha 0.2</h2>
-
-        <div class="card">
-          <span class="tag">
-            Playable Windows Release · External Testing
-          </span>
-
-          <h3>Download the Playtest Build</h3>
-
-          <p>
-            Dungeon Adventures Alpha 0.2 is available
-            as a standalone Windows application.
-            The game includes procedurally generated
-            dungeons, collectible equipment, exploration,
-            and save/load functionality.
-          </p>
-
-          <a
-            class="button"
-            href="https://drive.google.com/file/d/1gmsgSKNVLhL8ZZFp8hm2YuUHd7wETP2Z/view?usp=sharing"
-            target="_blank"
-            rel="noopener noreferrer">
-            Download Alpha 0.2
-          </a>
-
-          <h3>Testing Progress</h3>
-
-          <ul>
-            <li>
-              Eight procedural dungeon seeds generated
-              successfully during development testing.
-            </li>
-            <li>
-              Door placement at both hallway ends
-              verified across five seeds.
-            </li>
-            <li>
-              SQLite save and restore functionality
-              successfully tested.
-            </li>
-            <li>
-              Windows Release executable built and
-              launched outside Visual Studio.
-            </li>
-          </ul>
-
-          <h3>Known Limitations</h3>
-
-          <p>
-            Occasional visual wall clipping may occur
-            in certain generated layouts. Continued
-            testing will help identify additional
-            usability, stability, and gameplay issues.
-          </p>
-
-          <h3>Playtester Feedback</h3>
-
-          <p>
-            Testers are encouraged to record the dungeon
-            generation seed, describe any problems
-            encountered, and provide screenshots when
-            possible. This information helps reproduce
-            and investigate issues.
-          </p>
-
-          <p>
-            This is a development build intended for
-            testing and evaluation, not a finished
-            commercial release.
-          </p>
+      <section id="development">
+        <span class="kicker">Iterative Development</span>
+        <h2>From Course Artifact to v1.0 Release</h2>
+        <div class="timeline">
+          <div class="milestone"><strong>Original CS 330 Artifact</strong><p>Built a three-dimensional OpenGL scene depicting Luna, establishing the initial camera, mesh, material, and rendering work.</p></div>
+          <div class="milestone"><strong>Alpha 0.1</strong><p>Introduced a playable first-person exploration experience, dungeon environments, basic interactions, and collectible objectives.</p></div>
+          <div class="milestone"><strong>Alpha 0.2</strong><p>Expanded room and hallway generation, introduced SQLite save/load functionality, refined doors, lighting, treasure chests, and release packaging, and tested procedural layouts.</p></div>
+          <div class="milestone"><strong>v1.0 Release · December 13, 2026</strong><p>Completed themed furniture and collision, increased environmental detail, refined accessibility around doors and chests, added the revealed Mimic monster, disabled collision for decorative rubble, and packaged the working game as a standalone Windows release.</p></div>
         </div>
+        <div class="notebox"><p><strong>Development lesson:</strong> Each addition required evaluating its effect on existing systems. Fixes to room layouts, chest clearance, furniture placement, and collision were tested before the release was finalized. This version history documents continuous improvement rather than presenting the final artifact as a single-step creation.</p></div>
       </section>
 
       <section id="review">
-        <h2>Code Review</h2>
-
-        <p>
-          The initial code review examined the original
-          CS 330 OpenGL application and identified
-          opportunities for enhancement in software
-          engineering, algorithms and data structures,
-          and database functionality.
-        </p>
-
-        <p>
-          The review established the development plan
-          used to expand the original graphics artifact
-          into Dungeon Adventures.
-        </p>
-
-        <p>
-          <em>
-            The code-review presentation and supporting
-            artifacts will be linked here.
-          </em>
-        </p>
+        <span class="kicker">Code Review and Supporting Materials</span>
+        <h2>Technical Review and Documentation</h2>
+        <p>The original code-review presentation discusses the CS 330 graphics scene and identifies opportunities for improvement through software engineering, algorithms and data structures, and databases. The supporting milestone narratives document the purpose of each enhancement, the decisions involved, and the testing performed.</p>
+        <div class="grid two">
+          <div class="card">
+            <h3>Source Code and Milestones</h3>
+            <p>The GitHub repository is the portfolio entry point for the original source artifact, improved source code, and supporting narratives.</p>
+            <a href="https://github.com/Kibbler85/c499_Eportfolio" target="_blank" rel="noopener noreferrer">Open the GitHub repository</a>
+          </div>
+          <div class="card">
+            <h3>Code-Review Video</h3>
+            <p>The required code-review video should be accessible alongside the other supporting materials. Its direct public link has not yet been added to this page.</p>
+            <!-- FINAL SUBMISSION: Replace this paragraph with a direct link to the code-review video when available. -->
+          </div>
+        </div>
       </section>
-
-      <section id="assessment">
-        <h2>Professional Self-Assessment</h2>
-
-        <p>
-          The capstone has provided an opportunity to
-          combine skills from multiple courses into a
-          single evolving C++ application.
-        </p>
-
-        <p>
-          Developing Dungeon Adventures strengthened my
-          understanding of software integration,
-          procedural generation, debugging, persistence,
-          and the importance of testing changes without
-          introducing regressions.
-        </p>
-
-        <p>
-          The final professional self-assessment will
-          reflect on my growth throughout the Computer
-          Science program and connect these experiences
-          to my career goals.
-        </p>
-      </section>
-
     </div>
   </main>
 
-  <footer>
-    <div class="wrap">
-      CS 499 ePortfolio · Travis Carmer ·
-      Southern New Hampshire University
-    </div>
-  </footer>
+  <footer><div class="wrap">Travis Carmer · Southern New Hampshire University · Bachelor of Science in Computer Science · CS 499 Capstone · 2026</div></footer>
 </body>
 </html>
