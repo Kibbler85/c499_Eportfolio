@@ -1,0 +1,30 @@
+# Visual Studio temporary files
+.vs/
+*.ipch
+*.sdf
+*.opensdf
+*.VC.db
+*.VC.opendb
+
+# Build-generated files
+Debug/
+Release/
+x64/Debug/
+x64/Release/
+*.obj
+*.pdb
+*.ilk
+*.idb
+*.tlog
+*.lastbuildstate
+*.log
+
+# User-specific Visual Studio settings
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Windows temporary files
+Thumbs.db
+Desktop.ini
