@@ -64,6 +64,8 @@
     .small { color: var(--quiet); font-size: .91rem; }
     .source-links { margin-top: 17px; }
     .source-links a { display: inline-block; margin: 0 16px 9px 0; }
+    .video-embed { aspect-ratio: 16 / 9; width: 100%; overflow: hidden; border-radius: 10px; background: #0b1020; margin: 16px 0; }
+    .video-embed iframe { width: 100%; height: 100%; border: 0; display: block; }
     .assessment p { margin-bottom: 19px; }
     footer { border-top: 1px solid var(--border); padding: 30px 0 45px; color: var(--quiet); font-size: .88rem; }
     @media (max-width: 790px) { .grid, .grid.two { grid-template-columns: 1fr; } .hero { padding: 54px 0; } .card { padding: 20px; } }
@@ -166,22 +168,26 @@
             <h3>Software Engineering and Design</h3>
             <p>Developed a playable first-person experience with player movement, interaction, inventory, collectible objects, collision handling, and win/loss conditions. The final release adds themed room furnishings and a detailed Mimic encounter.</p>
             <p><strong>Outcome:</strong> Expanded and organized an existing application to support new gameplay features while maintaining graphics and interaction consistency.</p>
+            <p class="source-links"><a href="https://github.com/Kibbler85/c499_Eportfolio/blob/main/Narratives/Software%20Design%20and%20Engineering%20Enhancement%20Travis%20Carmer.docx" target="_blank" rel="noopener noreferrer">Read Enhancement One Narrative (Word)</a></p>
           </article>
           <article class="card">
             <span class="kicker">Enhancement Two</span>
             <h3>Algorithms and Data Structures</h3>
             <p>Implemented procedural dungeon generation with differently shaped rooms, connected hallways, seeded randomness, and connectivity verification. Tested multiple generated layouts and refined placement behavior to keep gameplay navigable.</p>
             <p><strong>Outcome:</strong> Applied algorithmic reasoning, graph relationships, and repeatable testing to create variable but playable environments.</p>
+            <p class="source-links"><a href="https://github.com/Kibbler85/c499_Eportfolio/blob/main/Narratives/Algorithms%20and%20Data%20Structures%20Travis%20Carmer.docx" target="_blank" rel="noopener noreferrer">Read Enhancement Two Narrative (Word)</a></p>
           </article>
           <article class="card">
             <span class="kicker">Enhancement Three</span>
             <h3>Databases</h3>
             <p>Integrated SQLite to save and restore the current dungeon seed, player location, camera orientation, inventory, and adventure state. Validated restored information so progression remains consistent across game sessions.</p>
             <p><strong>Outcome:</strong> Connected application state to a persistent database and verified that saved adventures could be resumed.</p>
+            <p class="source-links"><a href="https://github.com/Kibbler85/c499_Eportfolio/blob/main/Narratives/Databases%20and%20Visual%20Enhancements%20Travis%20Carmer.docx" target="_blank" rel="noopener noreferrer">Read Enhancement Three Narrative (Word)</a></p>
           </article>
         </div>
         <p class="source-links">Explore the development snapshots: <a href="https://github.com/Kibbler85/c499_Eportfolio/tree/main/Alpha_1" target="_blank" rel="noopener noreferrer">Alpha 0.1</a><a href="https://github.com/Kibbler85/c499_Eportfolio/tree/main/Alpha_2" target="_blank" rel="noopener noreferrer">Alpha 0.2</a><a href="https://github.com/Kibbler85/c499_Eportfolio/tree/main/Final" target="_blank" rel="noopener noreferrer">Final v1.0</a></p>
       </section>
+        <p class="source-links">Development planning: <a href="https://github.com/Kibbler85/c499_Eportfolio/blob/main/Narratives/CS499%20Module%20One%20Assignment%20Complete%20Travis%20Carmer.docx" target="_blank" rel="noopener noreferrer">View Original Enhancement Plan (Word)</a></p>
       <section id="development">
         <span class="kicker">Iterative Development</span>
         <h2>From Course Artifact to v1.0 Release</h2>
@@ -205,8 +211,9 @@
           </div>
           <div class="card">
             <h3>Code-Review Video</h3>
-            <p>The required code-review video should be accessible alongside the other supporting materials. Its direct public link has not yet been added to this page.</p>
-            <!-- FINAL SUBMISSION: Replace this paragraph with a direct link to the code-review video when available. -->
+            <p>My original code review outlines the CS 330 artifact, identifies opportunities for improvement, and explains the planned software engineering, algorithms, and database enhancements.</p>
+            <div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/1e-2dqi_Z4Y" title="CS 499 capstone code review video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+            <p class="source-links"><a href="https://youtu.be/1e-2dqi_Z4Y" target="_blank" rel="noopener noreferrer">Watch the Code Review on YouTube</a></p>
           </div>
         </div>
       </section>
